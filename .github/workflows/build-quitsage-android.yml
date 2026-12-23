@@ -1,0 +1,30 @@
+# Builds the QuitSage Android app (folder quitsage-android) on Expo's servers.
+# Runs on a push to the working branch that touches quitsage-android, or by hand.
+# Needs repository secret EXPO_TOKEN (already set for Breathe Easy).
+name: Build QuitSage Android
+
+on:
+  push:
+    branches: [claude/project-thread-2neq2s]
+    paths: [quitsage-android/**, .github/workflows/build-quitsage-android.yml]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: quitsage-android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: eas init --force --non-interactive
+      - run: eas build --platform android --profile production --non-interactive --no-wait
