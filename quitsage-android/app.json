@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "QuitSage",
+    "slug": "quitsage",
+    "scheme": "quitsage",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FDFBF7",
+    "android": {
+      "package": "com.stellaforgestudios.quitsage",
+      "versionCode": 1,
+      "adaptiveIcon": { "backgroundColor": "#2D2A5E", "foregroundImage": "./assets/adaptive-icon.png" },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-font", ["expo-splash-screen", { "image": "./assets/icon.png", "imageWidth": 200, "backgroundColor": "#FDFBF7" }]]
+  }
+}
